@@ -5,7 +5,7 @@
 
 	<groupId>org.springframework.data</groupId>
 	<artifactId>spring-data-jpa</artifactId>
-	<version>2.3.0.BUILD-SNAPSHOT</version>
+	<version>2.3.0.RELEASE</version>
 
 	<name>spring-data-jpa</name>
 	<description>Spring Data module for JPA repositories.</description>
@@ -14,10 +14,12 @@
 	<parent>
 		<groupId>org.springframework.data.build</groupId>
 		<artifactId>spring-data-parent</artifactId>
-		<version>2.3.0.BUILD-SNAPSHOT</version>
+		<version>2.3.0.RELEASE</version>
+		<relativePath/>
 	</parent>
 
 	<properties>
+		<lombok.version>1.18.48</lombok.version>
 
 		<dist.key>DATAJPA</dist.key>
 
@@ -25,7 +27,7 @@
 		<hibernate>5.4.8.Final</hibernate>
 		<mockito>2.19.1</mockito>
 		<hibernate.groupId>org.hibernate</hibernate.groupId>
-		<springdata.commons>2.3.0.BUILD-SNAPSHOT</springdata.commons>
+		<springdata.commons>2.3.0.RELEASE</springdata.commons>
 
 		<java-module-name>spring.data.jpa</java-module-name>
 
@@ -285,6 +287,19 @@
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
 
 			<!--
 			     Jacoco plugin redeclared to make sure it's downloaded and
