@@ -1,6 +1,6 @@
 package com.test.threads;
 
-import com.test.algorithm.FirstNonRepeated;
+import com.algorithm.FirstNonRepeated;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
