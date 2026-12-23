@@ -46,12 +46,7 @@ public class ReverseLinkedList {
 
     ListNode remaining = reverseListRec(head.next);
 
-    System.out.println("head:" + head);
-    System.out.println("remaining:" + remaining);
-
     head.next.next = head;
-
-    System.out.println("head.next:" + head.next);
 
     head.next = null;
     return remaining;

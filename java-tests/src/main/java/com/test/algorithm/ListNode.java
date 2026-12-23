@@ -14,7 +14,7 @@ class ListNode {
     StringBuilder sb = new StringBuilder();
     ListNode node = this;
     while (node != null) {
-      sb.append(val).append(" ");
+      sb.append(node.val).append(" ");
       node = node.next;
     }
     return sb.toString();
