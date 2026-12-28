@@ -21,13 +21,15 @@ public abstract class Anagram {
   public static void main(String[] args) {
     log.log(Level.INFO, "Anagram::main() >>>");
 
-    String s1 = "aabb";
-    String s2 = "abab";
-    String s3 = "bbaa";
+    String str1 = "aabb";
+    String str2 = "abab";
+    String str3 = "bbaa";
 
     log.log(
-        Level.INFO, "Is anagrams(" + s1 + ", " + s2 + ") :" + Boolean.toString(isAnagram(s1, s2)));
+        Level.INFO, "Is anagrams(" + str1 + ", " + str2 + ") :" + Boolean.toString(isAnagram(str1, str2)));
     log.log(
-        Level.INFO, "Is anagrams(" + s1 + ", " + s3 + ") :" + Boolean.toString(isAnagram(s1, s3)));
+            Level.INFO, "Is anagrams(" + str1 + ", " + str3 + ") :" + Boolean.toString(isAnagram(str1, str3)));
+    log.log(
+            Level.INFO, "Is anagrams(" + str2 + ", " + str3 + ") :" + Boolean.toString(isAnagram(str2, str3)));
   }
 }

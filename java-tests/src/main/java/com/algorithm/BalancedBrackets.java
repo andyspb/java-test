@@ -49,7 +49,7 @@ public class BalancedBrackets {
     stack st = new stack();
 
     // Traverse the given expression to check matching parenthesis
-    for (int i = 0; i < exp.length; i++) {
+    for (int i = 0; i < exp.length; ++i) {
 
       // If the exp[i] is a starting  parenthesis then push it
       if (exp[i] == '{' || exp[i] == '(' || exp[i] == '[') {
@@ -89,14 +89,14 @@ public class BalancedBrackets {
     }
   }
 
-  /* UTILITY FUNCTIONS */
-  /*driver program to test above functions*/
   public static void main(String[] args) {
-    char exp[] = {'{', '(', ')', '}', '[', ']'};
-    if (areParenthesisBalanced(exp)) {
-      System.out.println("Balanced ");
-    } else {
-      System.out.println("Not Balanced ");
-    }
+    char exp1[] = {'{', '(', ')', '}', '[', ']'};
+    System.out.print(exp1);
+    System.out.println(areParenthesisBalanced(exp1)?" Balanced": " Not Balanced");
+
+    char exp2[] = {'{', '(', ']', '}', '{', ']'};
+    System.out.print(exp2);
+    System.out.println(areParenthesisBalanced(exp2)?" Balanced": " Not Balanced");
+
   }
 }
