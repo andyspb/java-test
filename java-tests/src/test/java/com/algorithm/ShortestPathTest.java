@@ -2,18 +2,16 @@ package com.algorithm;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import org.junit.Test;
+import static org.junit.Assert.assertTrue;
 
-public class ShortestPathDemo {
-  public static void main(String[] args) {
+public class ShortestPathTest {
+  @Test public void printsExpectedShortestDistancesFromSource() {
     int[][] graph = {
-      {0, 4, 0, 0, 0, 0, 0, 8, 0},
-      {4, 0, 8, 0, 0, 0, 0, 11, 0},
-      {0, 8, 0, 7, 0, 4, 0, 0, 2},
-      {0, 0, 7, 0, 9, 14, 0, 0, 0},
-      {0, 0, 0, 9, 0, 10, 0, 0, 0},
-      {0, 0, 4, 0, 10, 0, 2, 0, 0},
-      {0, 0, 0, 14, 0, 2, 0, 1, 6},
-      {8, 11, 0, 0, 0, 0, 1, 0, 7},
+      {0, 4, 0, 0, 0, 0, 0, 8, 0}, {4, 0, 8, 0, 0, 0, 0, 11, 0},
+      {0, 8, 0, 7, 0, 4, 0, 0, 2}, {0, 0, 7, 0, 9, 14, 0, 0, 0},
+      {0, 0, 0, 9, 0, 10, 0, 0, 0}, {0, 0, 4, 0, 10, 0, 2, 0, 0},
+      {0, 0, 0, 14, 0, 2, 0, 1, 6}, {8, 11, 0, 0, 0, 0, 1, 0, 7},
       {0, 0, 2, 0, 0, 0, 6, 7, 0}
     };
     PrintStream original = System.out;
@@ -27,8 +25,7 @@ public class ShortestPathDemo {
     String result = output.toString();
     int[] distances = {0, 4, 12, 19, 21, 11, 9, 8, 14};
     for (int vertex = 0; vertex < distances.length; vertex++) {
-      AlgorithmDemoAssertions.check(result.contains(vertex + " \t\t " + distances[vertex]), "distance to vertex " + vertex);
+      assertTrue("distance to vertex " + vertex, result.contains(vertex + " \t\t " + distances[vertex]));
     }
-    System.out.println("ShortestPath demo passed");
   }
 }

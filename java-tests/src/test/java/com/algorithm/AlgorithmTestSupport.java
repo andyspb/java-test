@@ -1,19 +1,7 @@
 package com.algorithm;
 
-import java.util.Arrays;
-
-final class AlgorithmDemoAssertions {
-  private AlgorithmDemoAssertions() {}
-
-  static void equals(int[] expected, int[] actual) {
-    if (!Arrays.equals(expected, actual)) {
-      throw new AssertionError("expected " + Arrays.toString(expected) + " but got " + Arrays.toString(actual));
-    }
-  }
-
-  static void check(boolean condition, String message) {
-    if (!condition) throw new AssertionError(message);
-  }
+final class AlgorithmTestSupport {
+  private AlgorithmTestSupport() {}
 
   static ListNode list(int... values) {
     ListNode head = null;

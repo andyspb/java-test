@@ -1,5 +1,6 @@
 package com.algorithm;
 
+import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -60,8 +61,6 @@ public class MergeSort {
   }
 
   static void printArray(int arr[]) {
-    int n = arr.length;
-    for (int i = 0; i < n; ++i) System.out.print(arr[i] + " ");
-    System.out.println();
+    System.out.println(Arrays.toString(arr));
   }
 }
