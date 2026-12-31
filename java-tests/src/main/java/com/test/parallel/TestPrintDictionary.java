@@ -1,11 +1,12 @@
 package com.test.parallel;
 
 import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import com.test.util.ProjectDataFiles;
 
 import static java.lang.System.out;
 
@@ -29,13 +30,15 @@ public class TestPrintDictionary {
   public static void main(String[] args) {
     try {
       // Map<String, Integer>
-      printDictionarySortedByValue(
-          "words",
-          Files.lines(Paths.get("/home/andy/github/java-test/test/text.txt"))
-              .flatMap(s -> Arrays.stream(s.split(WORD_DELIMITERS_REGEX)))
-              .filter(s -> !s.isEmpty() && !nonWords.contains(s))
-              .map(String::toLowerCase)
-              .collect(Collectors.toMap(k -> k, k -> 1, (v1, v2) -> v1 + v2)));
+      try (Stream<String> lines = Files.lines(ProjectDataFiles.resolve("text.txt"))) {
+        printDictionarySortedByValue(
+            "words",
+            lines
+                .flatMap(line -> Arrays.stream(line.split(WORD_DELIMITERS_REGEX)))
+                .filter(word -> !word.isEmpty() && !nonWords.contains(word))
+                .map(String::toLowerCase)
+                .collect(Collectors.toMap(word -> word, word -> 1, Integer::sum)));
+      }
     } catch (Exception e) {
       e.printStackTrace();
     }

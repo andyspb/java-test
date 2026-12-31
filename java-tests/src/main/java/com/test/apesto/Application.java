@@ -2,26 +2,26 @@ package com.test.apesto;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.ParseException;
 import java.util.List;
+import com.test.util.ProjectDataFiles;
 
 public class Application {
   public static void main(String[] args) throws ParseException, IOException {
 
-    Path path = Paths.get("TRD.csv");
+    Path path = ProjectDataFiles.resolve("trades.csv");
 
     StatisticsTrades statisticsTrades = new StatisticsTrades();
     List<StatisticsTrades.DescriptorAnswer> answers = statisticsTrades.execute(path);
     for (StatisticsTrades.DescriptorAnswer answer : answers) {
       System.out.println(
-          "Max trades nom during the day for 1 sec"
+          "Maximum trades per one-second window: "
               + answer.getStartSecond()
-              + " и "
+              + " to "
               + answer.getEndSecond()
-              + " . In this interval "
+              + ". Trades: "
               + answer.getCount()
-              + " excahnge trades "
+              + " at exchange "
               + answer.getExchange()
               + ".");
     }

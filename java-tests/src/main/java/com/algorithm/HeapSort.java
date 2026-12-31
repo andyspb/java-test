@@ -1,65 +1,49 @@
 package com.algorithm;
 
-import java.util.Arrays;
-import java.util.logging.Logger;
+/** Sorts integer arrays in ascending order using the heap sort algorithm. */
+public final class HeapSort {
 
-public class HeapSort {
+  private HeapSort() {}
 
-  private static final Logger log = Logger.getLogger(HeapSort.class.getName());
+  /** Sorts the given array in place. */
+  public static void sort(int[] values) {
+    int heapSize = values.length;
 
-  public static void main(String args[]) {
-    int arr[] = {12, 11, 13, 5, 6, 7};
-    System.out.println(Arrays.toString(arr) + '\n');
+    // Build a max heap from the input values.
+    for (int rootIndex = heapSize / 2 - 1; rootIndex >= 0; rootIndex--) {
+      heapify(values, heapSize, rootIndex);
+    }
 
-    heapsort(arr);
-
-    System.out.println("Sorted array: ");
-    System.out.println(Arrays.toString(arr) + '\n');
-  }
-
-  public static void heapsort(int arr[]) {
-    int arr_length = arr.length;
-
-    // Build heap (rearrange array)
-    for (int i = arr_length >> 1; i >= 0; --i) heapify(arr, arr_length, i);
-
-    // One by one extract an element from heap
-    for (int i = arr_length - 1; i >= 0; i--) {
-      // Move current root to end
-      int temp = arr[0];
-      arr[0] = arr[i];
-      arr[i] = temp;
-
-      // call max heapify on the reduced heap
-      heapify(arr, i, 0);
+    // Move the largest remaining value to the end of the unsorted section.
+    for (int lastIndex = heapSize - 1; lastIndex > 0; lastIndex--) {
+      swap(values, 0, lastIndex);
+      heapify(values, lastIndex, 0);
     }
   }
 
-  // To heapify a subtree rooted with node i which is
-  // an index in arr[]. n is size of heap
-  static void heapify(int arr[], int n, int i) {
-    int largest = i; // Initialize largest as root
-    int l = 2 * i + 1; // left = 2*i + 1
-    int r = 2 * i + 2; // right = 2*i + 2
+  /** Restores the max-heap property for the subtree rooted at {@code rootIndex}. */
+  private static void heapify(int[] values, int heapSize, int rootIndex) {
+    int largestIndex = rootIndex;
+    int leftChildIndex = 2 * rootIndex + 1;
+    int rightChildIndex = 2 * rootIndex + 2;
 
-    // If left child is larger than root
-    if (l < n && arr[l] > arr[largest]) {
-      largest = l;
+    if (leftChildIndex < heapSize && values[leftChildIndex] > values[largestIndex]) {
+      largestIndex = leftChildIndex;
     }
 
-    // If right child is larger than largest so far
-    if (r < n && arr[r] > arr[largest]) {
-      largest = r;
+    if (rightChildIndex < heapSize && values[rightChildIndex] > values[largestIndex]) {
+      largestIndex = rightChildIndex;
     }
 
-    // If largest is not root
-    if (largest != i) {
-      int swap = arr[i];
-      arr[i] = arr[largest];
-      arr[largest] = swap;
-
-      // Recursively heapify the affected sub-tree
-      heapify(arr, n, largest);
+    if (largestIndex != rootIndex) {
+      swap(values, rootIndex, largestIndex);
+      heapify(values, heapSize, largestIndex);
     }
+  }
+
+  private static void swap(int[] values, int firstIndex, int secondIndex) {
+    int temporary = values[firstIndex];
+    values[firstIndex] = values[secondIndex];
+    values[secondIndex] = temporary;
   }
 }

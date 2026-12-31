@@ -2,6 +2,9 @@ package com.test.bds;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import com.test.util.ProjectDataFiles;
 
 // The attached file has data in the following format
 // Time,PRICE,SIZE,EXCHANGE
@@ -18,15 +21,11 @@ import java.util.ArrayList;
 
 public class FindOneSecondWindow {
 
-  public static void main(String[] args) throws FileNotFoundException {
-    String currentPath = System.getProperty("user.dir");
-    currentPath = currentPath + "\\bin";
-    System.out.println("currentPath: " + currentPath);
-    String trdFile = currentPath + "\\trd.csv";
-    FileInputStream fstream = new FileInputStream(trdFile);
-    System.out.println("The file exists: " + trdFile);
+  public static void main(String[] args) throws IOException {
+    Path tradeFile = ProjectDataFiles.resolve("trd.csv");
+    System.out.println("Reading trades from " + tradeFile.toAbsolutePath());
     ArrayList<Trade> trades = new ArrayList<Trade>();
-    try (BufferedReader br = new BufferedReader(new InputStreamReader(fstream))) {
+    try (BufferedReader br = Files.newBufferedReader(tradeFile)) {
       String line;
       while ((line = br.readLine()) != null) {
         Trade trade = CsvToTradeParcer.parceCsv(line);
@@ -66,11 +65,5 @@ public class FindOneSecondWindow {
     System.out.println("=================================");
     // System.out.println(maxExchangeTradeWindow.toStringAll());
 
-    try {
-      fstream.close();
-    } catch (IOException e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
-    }
   }
 }

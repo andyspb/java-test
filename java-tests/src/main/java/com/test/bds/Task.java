@@ -6,6 +6,7 @@ import java.nio.file.Paths;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import com.test.util.ProjectDataFiles;
 
 public class Task {
   // Maximal interval and all intervals
@@ -15,7 +16,7 @@ public class Task {
 
   public static void main(String[] args) {
     Task example = new Task();
-    example.doThing("TRD.csv");
+    example.doThing(ProjectDataFiles.resolve("trades.csv").toString());
     System.out.println(example.getResult());
   }
 

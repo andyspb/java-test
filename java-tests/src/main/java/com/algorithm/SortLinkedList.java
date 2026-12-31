@@ -5,85 +5,72 @@ import com.test.util.Node;
 public class SortLinkedList {
 
   public static void main(String[] arguments) {
-    int[] arr = {54, 12, 2, 1, 15, 4, 10};
+    int[] values = {54, 12, 2, 1, 15, 4, 10};
 
     Node head = null;
-    for (int i = 0; i < arr.length; i++) {
-      head = new Node(arr[i], head);
+    for (int value : values) {
+      head = new Node(value, head);
     }
 
     printList(head);
-    head = MergeSort(head);
+    head = mergeSort(head);
     printList(head);
   }
 
   public static void printList(Node head) {
-    Node ptr = head;
-    while (ptr != null) {
-      System.out.print(ptr.data + " -> ");
-      ptr = ptr.next;
+    Node current = head;
+    while (current != null) {
+      System.out.print(current.data + " -> ");
+      current = current.next;
     }
 
     System.out.println("null");
   }
 
-  public static Node MergeSort(Node head) {
-    // Base case
+  public static Node mergeSort(Node head) {
     if (head == null || head.next == null) {
       return head;
     }
 
-    Node[] arr = FrontBackSplit(head);
-    Node first_half = arr[0];
-    Node second_half = arr[1];
+    Node[] halves = splitInHalf(head);
+    Node firstHalf = halves[0];
+    Node secondHalf = halves[1];
 
-    first_half = MergeSort(first_half);
-    second_half = MergeSort(second_half);
+    firstHalf = mergeSort(firstHalf);
+    secondHalf = mergeSort(secondHalf);
 
-    // merge the two sorted list into single list.
-    return SortedMerge(first_half, second_half);
+    // Merge the two sorted lists.
+    return mergeSorted(firstHalf, secondHalf);
   }
 
-  public static Node[] FrontBackSplit(Node ptr) {
-    // base case
-    if (ptr == null || ptr.next == null) {
-      return new Node[] {ptr, null};
+  public static Node[] splitInHalf(Node head) {
+    if (head == null || head.next == null) {
+      return new Node[] {head, null};
     }
 
-    Node backward = ptr;
-    Node forward = ptr.next;
+    Node slow = head;
+    Node fast = head.next;
 
-    // Forward moves twice and backward moves once
-    while (forward != null) {
-      forward = forward.next;
-      if (forward != null) {
-        backward = backward.next;
-        forward = backward.next;
-      }
+    while (fast != null && fast.next != null) {
+      slow = slow.next;
+      fast = fast.next.next;
     }
 
-    // splitting the linked list
-    Node[] arr = new Node[] {ptr, backward.next};
-    backward.next = null;
+    Node secondHalf = slow.next;
+    slow.next = null;
 
-    return arr;
+    return new Node[] {head, secondHalf};
   }
 
-  public static Node SortedMerge(Node lst1, Node lst2) {
-    // Base cases
-    if (lst1 == null) return lst2;
-    else if (lst2 == null) return lst1;
+  public static Node mergeSorted(Node first, Node second) {
+    if (first == null) return second;
+    if (second == null) return first;
 
-    Node result;
-
-    if (lst1.data <= lst2.data) {
-      result = lst1;
-      result.next = SortedMerge(lst1.next, lst2);
-    } else {
-      result = lst2;
-      result.next = SortedMerge(lst1, lst2.next);
+    if (first.data <= second.data) {
+      first.next = mergeSorted(first.next, second);
+      return first;
     }
-
-    return result;
+    second.next = mergeSorted(first, second.next);
+    return second;
   }
 }

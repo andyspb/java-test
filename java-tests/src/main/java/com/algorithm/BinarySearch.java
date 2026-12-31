@@ -1,36 +1,26 @@
 package com.algorithm;
 
 public class BinarySearch {
-  // Returns index of x if it is present in arr[l..r], else
-  // return -1
-  int binarySearch(int arr[], int start, int end, int x) {
-    if (end >= start) {
-      int mid = start + (end - start) / 2;
+  /** Returns the index of {@code target}, or -1 if it is absent. */
+  public int search(int[] sortedValues, int target) {
+    return search(sortedValues, target, 0, sortedValues.length - 1);
+  }
 
-      // If the element is present at the middle itself
-      if (arr[mid] == x) return mid;
+  private int search(int[] sortedValues, int target, int low, int high) {
+    if (low > high) return -1;
 
-      // If element is smaller than mid, then it can only
-      // be present in left subarray
-      if (arr[mid] > x) return binarySearch(arr, start, mid - 1, x);
-
-      // Else the element can only be present in right
-      // subarray
-      return binarySearch(arr, mid + 1, end, x);
-    }
-
-    // We reach here when element is not present in array
-    return -1;
+    int middle = low + (high - low) / 2;
+    if (sortedValues[middle] == target) return middle;
+    if (sortedValues[middle] > target) return search(sortedValues, target, low, middle - 1);
+    return search(sortedValues, target, middle + 1, high);
   }
 
   // Driver method to test above
   public static void main(String args[]) {
     System.out.println("BinarySearch.main() >>>");
-    BinarySearch bs = new BinarySearch();
-    int arr[] = {2, 3, 4, 10, 40};
-    int n = arr.length;
-    int x = 10;
-    int result = bs.binarySearch(arr, 0, n - 1, x);
+    BinarySearch search = new BinarySearch();
+    int[] values = {2, 3, 4, 10, 40};
+    int result = search.search(values, 10);
     if (result == -1) System.out.println("Element not present");
     else System.out.println("Element found at index " + result);
   }

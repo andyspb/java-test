@@ -1,72 +1,51 @@
 package com.algorithm;
 
 import java.util.Arrays;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-public class RadixSort {
-  private static final Logger log = Logger.getLogger(RadixSort.class.getName());
+/** Sorts nonnegative integers using least-significant-digit radix sort. */
+public final class RadixSort {
+
+  private RadixSort() {}
+
+  /** Sorts the given array in place. Negative values are not supported. */
+  public static void sort(int[] values) {
+    int maximum = 0;
+    for (int value : values) {
+      if (value < 0) {
+        throw new IllegalArgumentException("Radix sort requires nonnegative values");
+      }
+      maximum = Math.max(maximum, value);
+    }
+    if (values.length < 2) return;
+
+    for (long placeValue = 1; maximum / placeValue > 0; placeValue *= 10) {
+      countingSortByDigit(values, (int) placeValue);
+    }
+  }
+
+  private static void countingSortByDigit(int[] values, int placeValue) {
+    int[] output = new int[values.length];
+    int[] digitCounts = new int[10];
+
+    for (int value : values) {
+      int digit = value / placeValue % 10;
+      digitCounts[digit]++;
+    }
+    for (int digit = 1; digit < digitCounts.length; digit++) {
+      digitCounts[digit] += digitCounts[digit - 1];
+    }
+
+    for (int index = values.length - 1; index >= 0; index--) {
+      int digit = values[index] / placeValue % 10;
+      output[--digitCounts[digit]] = values[index];
+    }
+    System.arraycopy(output, 0, values, 0, values.length);
+  }
 
   public static void main(String[] args) {
-    log.log(Level.INFO, ">>>");
-
-    int arr[] = {170, 45, 75, 90, 802, 24, 2, 66};
-    print(arr);
-    radixsort(arr, arr.length);
-    print(arr);
-  }
-
-  static void radixsort(int arr[], int n) {
-    int m = getMax(arr, n);
-    for (int exp = 1; m / exp > 0; exp *= 10) {
-      System.out.println("exp:" + exp);
-      countSort(arr, n, exp);
-      print(arr);
-    }
-  }
-
-  static void countSort(int arr[], int n, int exp) {
-    int output[] = new int[n]; // output array
-    int i;
-    int count[] = new int[10];
-    Arrays.fill(count, 0);
-
-    // Store count of occurrences in count[]
-    for (i = 0; i < n; i++) count[(arr[i] / exp) % 10]++;
-    System.out.println("occurrences:");
-    print(count);
-
-    // Change count[i] so that count[i] now contains
-    // actual position of this digit in output[]
-    for (i = 1; i < 10; i++) count[i] += count[i - 1];
-
-    System.out.println("positions:");
-    print(count);
-
-    // Build the output array
-    for (i = n - 1; i >= 0; --i) {
-      System.out.println("arr[" + i + "]=" + arr[i]);
-      System.out.println("(arr[" + i + "] / exp) % 10 -1)=" + (((arr[i] / exp) % 10) - 1));
-      System.out.println(
-          "count[(arr[" + i + "] / exp) % 10]-1]=" + (count[(arr[i] / exp) % 10] - 1));
-      output[count[(arr[i] / exp) % 10] - 1] = arr[i];
-      System.out.println("count[(arr[" + i + "] / exp) % 10]=" + count[(arr[i] / exp) % 10]);
-      --count[(arr[i] / exp) % 10];
-    }
-
-    // Copy the output array to arr[], so that arr[] now
-    // contains sorted numbers according to current digit
-    for (i = 0; i < n; ++i) arr[i] = output[i];
-  }
-
-  static int getMax(int arr[], int n) {
-    int mx = arr[0];
-    for (int i = 1; i < n; i++) if (arr[i] > mx) mx = arr[i];
-    return mx;
-  }
-
-  static void print(int arr[]) {
-    for (int a : arr) System.out.print(a + " ");
-    System.out.println("");
+    int[] values = {170, 45, 75, 90, 802, 24, 2, 66};
+    System.out.println(Arrays.toString(values));
+    sort(values);
+    System.out.println(Arrays.toString(values));
   }
 }

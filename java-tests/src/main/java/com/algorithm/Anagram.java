@@ -4,9 +4,9 @@ import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public abstract class Anagram {
+public final class Anagram {
 
-  public abstract void test();
+  private Anagram() {}
 
   private static final Logger log = Logger.getLogger(Anagram.class.getName());
 
@@ -19,17 +19,17 @@ public abstract class Anagram {
   }
 
   public static void main(String[] args) {
-    log.log(Level.INFO, "Anagram::main() >>>");
+    log.log(Level.INFO, "Checking sample words for anagrams");
 
     String str1 = "aabb";
     String str2 = "abab";
     String str3 = "bbaa";
 
     log.log(
-        Level.INFO, "Is anagrams(" + str1 + ", " + str2 + ") :" + Boolean.toString(isAnagram(str1, str2)));
+        Level.INFO, "Are these words anagrams (" + str1 + ", " + str2 + ")? " + isAnagram(str1, str2));
     log.log(
-            Level.INFO, "Is anagrams(" + str1 + ", " + str3 + ") :" + Boolean.toString(isAnagram(str1, str3)));
+            Level.INFO, "Are these words anagrams (" + str1 + ", " + str3 + ")? " + isAnagram(str1, str3));
     log.log(
-            Level.INFO, "Is anagrams(" + str2 + ", " + str3 + ") :" + Boolean.toString(isAnagram(str2, str3)));
+            Level.INFO, "Are these words anagrams (" + str2 + ", " + str3 + ")? " + isAnagram(str2, str3));
   }
 }

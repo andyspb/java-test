@@ -4,11 +4,11 @@ class Distance {
   int minDis = Integer.MAX_VALUE;
 }
 
-public class BinaryTreeClosetLeaf {
+public class BinaryTreeClosestLeaf {
   BTreeNode root;
 
   public static void main(String[] args) {
-    BinaryTreeClosetLeaf tree = new BinaryTreeClosetLeaf();
+    BinaryTreeClosestLeaf tree = new BinaryTreeClosestLeaf();
 
     // Let us create Binary Tree shown in above example
     tree.root = new BTreeNode(1);
@@ -41,40 +41,40 @@ public class BinaryTreeClosetLeaf {
             + tree.minimumDistance(tree.root, x));
   }
 
-  void findLeafDown(BTreeNode root, int lev, Distance minDist) {
+  private void findLeafDown(BTreeNode root, int level, Distance minimumDistance) {
     if (root == null) return;
     if (root.left == null && root.right == null) {
-      if (lev < (minDist.minDis)) minDist.minDis = lev;
+      if (level < minimumDistance.minDis) minimumDistance.minDis = level;
       return;
     }
-    findLeafDown(root.left, lev + 1, minDist);
-    findLeafDown(root.right, lev + 1, minDist);
+    findLeafDown(root.left, level + 1, minimumDistance);
+    findLeafDown(root.right, level + 1, minimumDistance);
   }
 
-  int findThroughParent(BTreeNode root, BTreeNode x, Distance minDist) {
+  private int findThroughParent(BTreeNode root, BTreeNode target, Distance minimumDistance) {
     if (root == null) return -1;
-    if (root == x) return 0;
+    if (root == target) return 0;
 
-    int l = findThroughParent(root.left, x, minDist);
+    int leftDistance = findThroughParent(root.left, target, minimumDistance);
 
-    if (l != -1) {
-      findLeafDown(root.right, l + 2, minDist);
-      return l + 1;
+    if (leftDistance != -1) {
+      findLeafDown(root.right, leftDistance + 2, minimumDistance);
+      return leftDistance + 1;
     }
 
-    int r = findThroughParent(root.right, x, minDist);
-    if (r != -1) {
-      findLeafDown(root.left, r + 2, minDist);
-      return r + 1;
+    int rightDistance = findThroughParent(root.right, target, minimumDistance);
+    if (rightDistance != -1) {
+      findLeafDown(root.left, rightDistance + 2, minimumDistance);
+      return rightDistance + 1;
     }
 
     return -1;
   }
 
-  int minimumDistance(BTreeNode root, BTreeNode x) {
-    Distance d = new Distance();
-    findLeafDown(x, 0, d);
-    findThroughParent(root, x, d);
-    return d.minDis;
+  int minimumDistance(BTreeNode root, BTreeNode target) {
+    Distance minimumDistance = new Distance();
+    findLeafDown(target, 0, minimumDistance);
+    findThroughParent(root, target, minimumDistance);
+    return minimumDistance.minDis;
   }
 }

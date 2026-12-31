@@ -10,7 +10,7 @@ public class BubbleSortTest {
   public void sortsValuesInAscendingOrder() {
     int[] values = {64, 34, 25, 12, 22, 11, 90};
 
-    new BubbleSort().bubbleSort(values);
+    new BubbleSort().sort(values);
 
     assertArrayEquals(new int[] {11, 12, 22, 25, 34, 64, 90}, values);
   }
@@ -19,7 +19,7 @@ public class BubbleSortTest {
   public void sortsNegativeAndDuplicateValues() {
     int[] values = {3, -1, 3, 0, -5};
 
-    new BubbleSort().bubbleSort(values);
+    new BubbleSort().sort(values);
 
     assertArrayEquals(new int[] {-5, -1, 0, 3, 3}, values);
   }
@@ -28,7 +28,7 @@ public class BubbleSortTest {
   public void handlesEmptyArray() {
     int[] values = {};
 
-    new BubbleSort().bubbleSort(values);
+    new BubbleSort().sort(values);
 
     assertArrayEquals(new int[] {}, values);
   }

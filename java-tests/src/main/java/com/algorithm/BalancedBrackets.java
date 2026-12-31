@@ -1,102 +1,48 @@
 package com.algorithm;
 
-public class BalancedBrackets {
-  static class stack {
-    int top = -1;
-    char items[] = new char[100];
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-    void push(char x) {
-      if (top == 99) {
-        System.out.println("Stack full");
-      } else {
-        items[++top] = x;
-      }
-    }
+/** Checks whether an expression contains balanced parentheses, braces, and brackets. */
+public final class BalancedBrackets {
 
-    char pop() {
-      if (top == -1) {
-        System.out.println("Underflow error");
-        return '\0';
-      } else {
-        char element = items[top];
-        top--;
-        return element;
-      }
-    }
+  private BalancedBrackets() {}
 
-    boolean isEmpty() {
-      return (top == -1) ? true : false;
-    }
-  }
+  public static boolean isBalanced(String expression) {
+    Deque<Character> openingBrackets = new ArrayDeque<>();
 
-  /* Returns true if character1 and character2
-  are matching left and right Parenthesis */
-  static boolean pairMach(char ch1, char ch2) {
-    if (ch1 == '(' && ch2 == ')') {
-      return true;
-    } else if (ch1 == '{' && ch2 == '}') {
-      return true;
-    } else if (ch1 == '[' && ch2 == ']') {
-      return true;
-    } else {
-      return false;
-    }
-  }
-
-  // Return true if expression has balanced Parenthesis
-  static boolean areParenthesisBalanced(char exp[]) {
-    /* Declare an empty character stack */
-    stack st = new stack();
-
-    // Traverse the given expression to check matching parenthesis
-    for (int i = 0; i < exp.length; ++i) {
-
-      // If the exp[i] is a starting  parenthesis then push it
-      if (exp[i] == '{' || exp[i] == '(' || exp[i] == '[') {
-        st.push(exp[i]);
-      }
-
-      /* If exp[i] is an ending parenthesis
-      then pop from stack and check if the
-      popped parenthesis is a matching pair*/
-      if (exp[i] == '}' || exp[i] == ')' || exp[i] == ']') {
-
-        /* If we see an ending parenthesis without
-        a pair then return false*/
-        if (st.isEmpty()) {
-          return false;
-        }
-
-        /* Pop the top element from stack, if
-        it is not a pair parenthesis of character
-        then there is a mismatch. This happens for
-        expressions like {(}) */
-        else if (!pairMach(st.pop(), exp[i])) {
+    for (int index = 0; index < expression.length(); index++) {
+      char character = expression.charAt(index);
+      if (isOpeningBracket(character)) {
+        openingBrackets.push(character);
+      } else if (isClosingBracket(character)) {
+        if (openingBrackets.isEmpty() || !matches(openingBrackets.pop(), character)) {
           return false;
         }
       }
     }
 
-    /* If there is something left in expression
-    then there is a starting parenthesis without
-    a closing parenthesis */
+    return openingBrackets.isEmpty();
+  }
 
-    if (st.isEmpty()) {
-      return true; /*balanced*/
-    } else {
-      /*not balanced*/
-      return false;
-    }
+  private static boolean isOpeningBracket(char character) {
+    return character == '(' || character == '{' || character == '[';
+  }
+
+  private static boolean isClosingBracket(char character) {
+    return character == ')' || character == '}' || character == ']';
+  }
+
+  private static boolean matches(char openingBracket, char closingBracket) {
+    return (openingBracket == '(' && closingBracket == ')')
+        || (openingBracket == '{' && closingBracket == '}')
+        || (openingBracket == '[' && closingBracket == ']');
   }
 
   public static void main(String[] args) {
-    char exp1[] = {'{', '(', ')', '}', '[', ']'};
-    System.out.print(exp1);
-    System.out.println(areParenthesisBalanced(exp1)?" Balanced": " Not Balanced");
-
-    char exp2[] = {'{', '(', ']', '}', '{', ']'};
-    System.out.print(exp2);
-    System.out.println(areParenthesisBalanced(exp2)?" Balanced": " Not Balanced");
-
+    String balanced = "{([])}";
+    String unbalanced = "{(])}";
+    System.out.println(balanced + (isBalanced(balanced) ? " is balanced" : " is not balanced"));
+    System.out.println(unbalanced + (isBalanced(unbalanced) ? " is balanced" : " is not balanced"));
   }
 }
