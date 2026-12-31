@@ -12,8 +12,8 @@ public final class ProjectDataFiles {
 
   /**
    * Resolves a data file. Set {@code -Djava.data.dir=/path/to/data} to use another directory.
-   * The default directory is {@code data} in the current project/module, with a repository-root
-   * fallback for launches whose working directory is the repository root.
+   * The default directory is {@code data} in the current working directory, with a parent-directory
+   * fallback for launches whose working directory is a child module.
    */
   public static Path resolve(String fileName) {
     String configuredDirectory = System.getProperty(DATA_DIRECTORY_PROPERTY);
@@ -26,9 +26,9 @@ public final class ProjectDataFiles {
       return moduleDataDirectory.resolve(fileName);
     }
 
-    Path repositoryDataDirectory = Paths.get("java-tests", "data");
-    if (Files.isDirectory(repositoryDataDirectory)) {
-      return repositoryDataDirectory.resolve(fileName);
+    Path parentDataDirectory = Paths.get("..", "data");
+    if (Files.isDirectory(parentDataDirectory)) {
+      return parentDataDirectory.resolve(fileName);
     }
 
     return moduleDataDirectory.resolve(fileName);
