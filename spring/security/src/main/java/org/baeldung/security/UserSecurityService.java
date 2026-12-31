@@ -3,7 +3,7 @@ package org.baeldung.security;
 import java.util.Arrays;
 import java.util.Calendar;
 
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 
 import org.baeldung.persistence.dao.PasswordResetTokenRepository;
 import org.baeldung.persistence.model.PasswordResetToken;

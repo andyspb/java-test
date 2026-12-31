@@ -1,6 +1,6 @@
 package com.example.springdata.model;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.sql.Time;
 import java.util.Objects;
 

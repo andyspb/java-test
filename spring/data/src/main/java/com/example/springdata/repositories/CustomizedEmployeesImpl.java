@@ -3,8 +3,8 @@ package com.example.springdata.repositories;
 import com.example.springdata.model.Employees;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
 
 public class CustomizedEmployeesImpl implements CustomizedEmployees {

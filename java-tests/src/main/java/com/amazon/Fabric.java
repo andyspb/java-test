@@ -2,9 +2,11 @@ package com.amazon;
 
 public class Fabric {
 
-  private static Fabric fabric = new Fabric();
+  private static final Fabric INSTANCE = new Fabric();
+
+  private Fabric() {}
 
   public static Fabric getInstance() {
-    return fabric;
+    return INSTANCE;
   }
 }
