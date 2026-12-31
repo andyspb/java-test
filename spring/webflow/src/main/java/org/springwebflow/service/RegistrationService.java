@@ -52,7 +52,7 @@ public class RegistrationService {
     userStore.add(user);
   }
 
-  public String isEmailAvailible(String emailAddress) {
+  public String isEmailAvailable(String emailAddress) {
 
     for (User user : userStore) {
       if (emailAddress.equals(user.getEmailAddress())) {

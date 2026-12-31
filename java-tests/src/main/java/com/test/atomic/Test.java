@@ -1,6 +1,6 @@
 package com.test.atomic;
 
-import com.test.concurent.Counter;
+import com.test.concurrent.Counter;
 
 import java.util.ArrayList;
 import java.util.HashSet;

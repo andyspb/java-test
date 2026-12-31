@@ -1,4 +1,4 @@
 package com.jug;
 
-public class miniJUnit {
+public class MiniJUnit {
 }

@@ -1,4 +1,4 @@
-package test.java.hello;
+package hello;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;

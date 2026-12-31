@@ -1,36 +1,29 @@
 package com.algorithm;
 
-import java.util.Stack;
+/** Forms the smallest result after removing one character from a string. */
+public final class LexicographicallySmallestString {
 
-public class LexicographicallySmallestString {
-  // Lexicographically smallest string formed by removing at most one character.
-  // Input: "abczd"
-  // Output: "abcd"
+  private LexicographicallySmallestString() {}
 
-  private static String getSmallString(String s) {
-    StringBuilder sb = new StringBuilder();
-    Stack<Character> stack = new Stack<>();
-    int count = 0;
-    for(int i=0;i<s.length();i++) {
-      char c  = s.charAt(i);
-      if(!stack.isEmpty() && stack.peek() > c && count < 1) {
-        stack.pop();
-        count++;
+  public static String removeOneCharacter(String value) {
+    if (value.isEmpty()) {
+      return value;
+    }
+
+    int removalIndex = value.length() - 1;
+    for (int index = 0; index < value.length() - 1; index++) {
+      if (value.charAt(index) > value.charAt(index + 1)) {
+        removalIndex = index;
+        break;
       }
-      stack.push(c);
     }
-    if(count == 0)
-      stack.pop();
-    while(!stack.isEmpty()) {
-      sb.insert(0,  stack.pop());
-    }
-    return sb.toString();
-  }
-  public static void main(String[] args) {
-    String s1 = "abczd";
-    System.out.println(s1 + "->" + getSmallString(s1));
-    String s2 = "abcde";
-    System.out.println(s2 + "->" + getSmallString(s2));
 
+    return value.substring(0, removalIndex) + value.substring(removalIndex + 1);
+  }
+
+  public static void main(String[] args) {
+    for (String value : new String[] {"abczd", "abcde"}) {
+      System.out.println(value + " -> " + removeOneCharacter(value));
+    }
   }
 }

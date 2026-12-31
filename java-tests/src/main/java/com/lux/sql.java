@@ -1,6 +1,6 @@
 package com.lux;
 
-public class sql {
+public class Sql {
 }
 //
 

@@ -1,4 +1,4 @@
-package com.test.forkJoin;
+package com.test.forkjoin;
 
 public class Calc {
   public void go(int numberForCalc) {

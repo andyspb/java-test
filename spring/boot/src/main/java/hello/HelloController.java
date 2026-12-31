@@ -11,6 +11,6 @@ public class HelloController {
   }
   @RequestMapping("/hello")
   public String hello() {
-    return "Hello from from Spring Boot!";
+    return "Hello from Spring Boot!";
   }
 }

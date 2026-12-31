@@ -94,9 +94,12 @@ fabric.properties
 /bin/
 /build/
 /out/
-/target/
 **/target/
 .idea
 *.class
 
 .idea/
+
+# Local operating system and diagnostic files
+.DS_Store
+*.log

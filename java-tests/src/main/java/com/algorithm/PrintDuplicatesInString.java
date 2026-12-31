@@ -1,33 +1,31 @@
 package com.algorithm;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 
-public class PrintDuplicatesInString {
+/** Finds repeated characters and reports their occurrence counts. */
+public final class PrintDuplicatesInString {
+
+  private PrintDuplicatesInString() {}
+
+  public static Map<Character, Integer> findDuplicateCounts(String value) {
+    Map<Character, Integer> counts = new HashMap<>();
+    for (char character : value.toCharArray()) {
+      counts.put(character, counts.getOrDefault(character, 0) + 1);
+    }
+
+    Iterator<Map.Entry<Character, Integer>> entries = counts.entrySet().iterator();
+    while (entries.hasNext()) {
+      if (entries.next().getValue() < 2) {
+        entries.remove();
+      }
+    }
+    return counts;
+  }
 
   public static void main(String... args) {
-
-    String str = "test";
-    System.out.println("str: " + str);
-
-    char[] arr = str.toCharArray();
-
-    HashMap<Character, Integer> map = new HashMap<Character, Integer>();
-
-    for (Character ch : arr) {
-      if (map.containsKey(ch)) {
-        map.put(ch, map.get(ch) + 1);
-      } else {
-        map.put(ch, 1);
-      }
-    }
-
-    for (Map.Entry<Character, Integer> entry : map.entrySet()) {
-      Character key = entry.getKey();
-      Integer num = entry.getValue();
-      if (num == 2) {
-        System.out.println(key);
-      }
-    }
+    String value = "test";
+    System.out.println("Repeated characters in '" + value + "': " + findDuplicateCounts(value));
   }
 }

@@ -20,7 +20,7 @@
         <transition on="next" to="ageSelection"/>
 
         <transition on="checkEmailAvailability">
-            <evaluate expression="registrationService.isEmailAvailible(user.getEmailAddress())"
+            <evaluate expression="registrationService.isEmailAvailable(user.getEmailAddress())"
                       result="viewScope.message"/>
             <render fragments="emailAvailability"/>
         </transition>

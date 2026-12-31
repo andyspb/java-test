@@ -4,9 +4,15 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com</groupId>
+    <parent>
+        <groupId>com.javatest</groupId>
+        <artifactId>java-test-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
     <artifactId>java-tests</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <name>Java examples and tests</name>
+    <description>Java language and algorithm examples with unit tests.</description>
     <build>
         <plugins>
             <plugin>
@@ -20,8 +26,6 @@
             </plugin>
         </plugins>
     </build>
-    <name>java-tests</name>
-    <description>Test project for java</description>
     <properties>
         <java.version>1.8</java.version>
     </properties>
@@ -79,7 +83,7 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.7</version>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
         <dependency>

@@ -1,15 +1,16 @@
 package com.algorithm;
 
-import java.util.logging.Logger;
-
 public class ReverseString {
-  private static final Logger log = Logger.getLogger(ReverseString.class.getName());
+
+  public static String reverse(String value) {
+    return new StringBuilder(value).reverse().toString();
+  }
 
   public static void main(String[] args) {
     System.out.println("ReverseString >>>");
 
     String string = "Hello, World!";
-    String rev = new StringBuilder(string).reverse().toString();
+    String rev = reverse(string);
     System.out.println(string + '\n' + rev);
   }
 }

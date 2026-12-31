@@ -1,4 +1,4 @@
-package com.test.forkJoin;
+package com.test.forkjoin;
 
 import java.util.concurrent.RecursiveAction;
 

@@ -1,20 +1,26 @@
 package com.algorithm;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.ArrayList;
+import java.util.List;
 
-public class SubstringsOfStringMain {
+/** Lists every non-empty substring of a string in start-index order. */
+public final class SubstringsOfStringMain {
 
-  private static final Logger log = Logger.getLogger(SubstringsOfStringMain.class.getName());
+  private SubstringsOfStringMain() {}
 
-  public static void main(String args[]) {
-    String str = "abbc";
-    log.log(Level.INFO, ">>>");
-    System.out.println("All substring of abbc are:");
-    for (int i = 0; i < str.length(); ++i) {
-      for (int j = i + 1; j <= str.length(); ++j) {
-        System.out.println(str.substring(i, j));
+  public static List<String> allSubstrings(String value) {
+    List<String> substrings = new ArrayList<>();
+    for (int start = 0; start < value.length(); start++) {
+      for (int end = start + 1; end <= value.length(); end++) {
+        substrings.add(value.substring(start, end));
       }
     }
+    return substrings;
+  }
+
+  public static void main(String[] args) {
+    String value = "abbc";
+    System.out.println("All substrings of " + value + ":");
+    allSubstrings(value).forEach(System.out::println);
   }
 }

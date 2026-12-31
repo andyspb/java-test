@@ -1,4 +1,4 @@
-// package com.test.generic;
+package com.test.generic;
 //
 // public class Sample {
 // interface BadList<T> extends List<List<? super BadList<? super T>>> {}

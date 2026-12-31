@@ -7,12 +7,12 @@
        http://www.springframework.org/schema/data/jpa
        http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
 
-    <jpa:repositories base-package="com.example.demoSpringData.repositories"
-                      base-class="com.example.demoSpringData.BaseRepositoryImpl"/>
+    <jpa:repositories base-package="com.example.springdata.repositories"
+                      base-class="com.example.springdata.BaseRepositoryImpl"/>
 
     <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
         <property name="dataSource" ref="dataSource"/>
-        <property name="packagesToScan" value="com.example.demoSpringData.model" />
+        <property name="packagesToScan" value="com.example.springdata.model" />
         <property name="jpaVendorAdapter">
             <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter" />
         </property>

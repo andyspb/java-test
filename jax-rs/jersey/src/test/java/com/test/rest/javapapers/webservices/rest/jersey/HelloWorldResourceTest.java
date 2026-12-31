@@ -14,7 +14,7 @@ public class HelloWorldResourceTest extends JerseyTest {
 
   @Override
   protected Application configure() {
-    return new ResourceConfig(HelloWorld.class);
+    return new ResourceConfig(HelloWorldResource.class);
   }
 
   @Test
