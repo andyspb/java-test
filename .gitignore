@@ -95,6 +95,7 @@ fabric.properties
 /build/
 /out/
 /target/
+**/target/
 .idea
 *.class
 

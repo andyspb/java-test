@@ -16,20 +16,14 @@ public class HelloWorld {
 
   @GET
   @Produces(MediaType.TEXT_XML)
-  public String sayXMLHello() {
-    return "<?xml version=\"1.0\"?>" + "<hello> Hello World RESTful Jersey" + "</hello>";
+  public String sayXmlHello() {
+    return "<?xml version=\"1.0\"?><hello>Hello World RESTful Jersey!</hello>";
   }
 
   @GET
   @Produces(MediaType.TEXT_HTML)
   public String sayHtmlHello() {
-    return "<html> "
-        + "<title>"
-        + "Hello World RESTful Jersey"
-        + "</title>"
-        + "<body><h1>"
-        + "Hello World RESTful Jersey"
-        + "</body></h1>"
-        + "</html> ";
+    return "<!DOCTYPE html><html><head><title>Hello World RESTful Jersey</title></head>"
+        + "<body><h1>Hello World RESTful Jersey!</h1></body></html>";
   }
 }
