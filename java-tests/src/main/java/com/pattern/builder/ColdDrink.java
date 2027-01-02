@@ -1,4 +1,4 @@
-package com.test.pattern.builder;
+package com.pattern.builder;
 
 public abstract class ColdDrink implements Item {
   @Override

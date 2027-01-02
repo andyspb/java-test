@@ -1,4 +1,4 @@
-package com.test.pattern.builder;
+package com.pattern.builder;
 
 import java.util.ArrayList;
 import java.util.List;

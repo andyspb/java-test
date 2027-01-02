@@ -1,4 +1,4 @@
-package com.test.pattern.factory;
+package com.pattern.factory;
 ;
 
 public abstract class AbstractFactory {

@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 import java.util.HashMap;
 import java.util.Map;

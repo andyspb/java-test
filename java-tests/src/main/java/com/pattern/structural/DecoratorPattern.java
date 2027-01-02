@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 /** Wraps a component to add behavior without changing its implementation. */
 public final class DecoratorPattern {

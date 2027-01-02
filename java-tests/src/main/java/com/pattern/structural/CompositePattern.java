@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 import java.util.ArrayList;
 import java.util.List;

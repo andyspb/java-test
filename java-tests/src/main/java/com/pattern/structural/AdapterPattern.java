@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 /** Converts a legacy Fahrenheit thermometer to the application's Celsius interface. */
 public final class AdapterPattern {

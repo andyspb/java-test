@@ -1,4 +1,4 @@
-package com.test.pattern.behavioral;
+package com.pattern.behavioral;
 
 /** Adds operations to a stable object structure through double dispatch. */
 public final class VisitorPattern {

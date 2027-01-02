@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 /** Separates a remote control abstraction from the device implementations it controls. */
 public final class BridgePattern {

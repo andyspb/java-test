@@ -1,4 +1,4 @@
-package com.test.pattern.behavioral;
+package com.pattern.behavioral;
 
 /** Saves and restores an object's state without exposing its internals. */
 public final class MementoPattern {

@@ -1,4 +1,4 @@
-package com.test.pattern.behavioral;
+package com.pattern.behavioral;
 
 /** Defines an algorithm's fixed sequence while subclasses supply individual steps. */
 public abstract class TemplateMethodPattern {

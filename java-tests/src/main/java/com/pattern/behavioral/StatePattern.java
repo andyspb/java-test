@@ -1,4 +1,4 @@
-package com.test.pattern.behavioral;
+package com.pattern.behavioral;
 
 /** Delegates behavior to the current state; transitions replace the state object. */
 public final class StatePattern {

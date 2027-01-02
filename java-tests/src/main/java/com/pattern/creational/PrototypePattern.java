@@ -1,4 +1,4 @@
-package com.test.pattern.creational;
+package com.pattern.creational;
 
 /** Demonstrates creating new objects by copying a registered prototype. */
 public final class PrototypePattern {

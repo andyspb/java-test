@@ -1,4 +1,4 @@
-package com.test.pattern.builder;
+package com.pattern.builder;
 
 public class BuilderPatternDemo {
 

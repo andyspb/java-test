@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 /** Controls access to a resource with a lightweight lazy-loading proxy. */
 public final class ProxyPattern {

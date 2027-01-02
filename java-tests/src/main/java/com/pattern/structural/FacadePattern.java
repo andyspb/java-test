@@ -1,4 +1,4 @@
-package com.test.pattern.structural;
+package com.pattern.structural;
 
 /** Provides a small API for coordinating a multi-step video conversion subsystem. */
 public final class FacadePattern {

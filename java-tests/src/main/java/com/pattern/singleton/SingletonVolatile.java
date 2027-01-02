@@ -1,4 +1,4 @@
-package com.test.pattern.singleton;
+package com.pattern.singleton;
 
 public class SingletonVolatile {
   private static volatile SingletonVolatile instance;

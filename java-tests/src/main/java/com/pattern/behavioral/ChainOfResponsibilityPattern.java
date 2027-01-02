@@ -1,4 +1,4 @@
-package com.test.pattern.behavioral;
+package com.pattern.behavioral;
 
 /** Passes a request through handlers until one accepts it. */
 public abstract class ChainOfResponsibilityPattern {

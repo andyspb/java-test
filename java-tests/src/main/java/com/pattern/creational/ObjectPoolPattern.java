@@ -1,4 +1,4 @@
-package com.test.pattern.creational;
+package com.pattern.creational;
 
 import java.util.ArrayDeque;
 import java.util.Queue;
