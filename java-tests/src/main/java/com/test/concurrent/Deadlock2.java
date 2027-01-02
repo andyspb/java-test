@@ -1,66 +1,62 @@
 package com.test.concurrent;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.concurrent.CountDownLatch;
 
+/** Demonstrates a classic lock-ordering deadlock between two threads. */
 public class Deadlock2 {
-  private static final Logger log = Logger.getLogger(Deadlock2.class.getName());
 
-  final Object lock1 = new Object();
-  final Object lock2 = new Object();
+  private final Object firstLock = new Object();
+  private final Object secondLock = new Object();
+  private final CountDownLatch initialLocksHeld = new CountDownLatch(2);
 
-  public static void main(String[] args) {
-    log.log(Level.INFO, "Deadlock >>>");
+  public static void main(String[] args) throws InterruptedException {
+    System.out.println("Starting Deadlock2 example");
 
-    Deadlock2 d = new Deadlock2();
+    Deadlock2 deadlock = new Deadlock2();
+    Thread firstThread = new Thread(deadlock::acquireFirstThenSecond, "Worker-1");
+    Thread secondThread = new Thread(deadlock::acquireSecondThenFirst, "Worker-2");
 
-    Thread t1 =
-        new Thread(
-            new Runnable() {
-              public void run() {
-                d.method1();
-              }
-            });
+    firstThread.start();
+    secondThread.start();
+    System.out.println("Both worker threads started");
 
-    Thread t2 =
-        new Thread(
-            new Runnable() {
-              public void run() {
-                d.method2();
-              }
-            });
-
-    t1.start();
-    t2.start();
-
-    log.log(Level.INFO, "<<<");
+    // This will block forever because the worker threads are deadlocked.
+    firstThread.join();
+    secondThread.join();
+    System.out.println("Finished Deadlock2 example");
   }
 
-  void method1() {
-    synchronized (lock1) {
-      synchronized (lock2) {
-        System.out.println("from method1");
-        try {
-          Thread.currentThread().wait();
-        } catch (InterruptedException e) {
-          // TODO Auto-generated catch block
-          e.printStackTrace();
-        }
+  void acquireFirstThenSecond() {
+    String threadName = Thread.currentThread().getName();
+    synchronized (firstLock) {
+      System.out.println(threadName + " acquired firstLock");
+      waitForBothInitialLocks(threadName);
+      System.out.println(threadName + " waiting for secondLock");
+      synchronized (secondLock) {
+        System.out.println(threadName + " acquired secondLock");
       }
     }
   }
 
-  void method2() {
-    synchronized (lock2) {
-      synchronized (lock1) {
-        System.out.println("from method2");
-        try {
-          Thread.currentThread().wait();
-        } catch (InterruptedException e) {
-          // TODO Auto-generated catch block
-          e.printStackTrace();
-        }
+  void acquireSecondThenFirst() {
+    String threadName = Thread.currentThread().getName();
+    synchronized (secondLock) {
+      System.out.println(threadName + " acquired secondLock");
+      waitForBothInitialLocks(threadName);
+      System.out.println(threadName + " waiting for firstLock");
+      synchronized (firstLock) {
+        System.out.println(threadName + " acquired firstLock");
       }
+    }
+  }
+
+  private void waitForBothInitialLocks(String threadName) {
+    initialLocksHeld.countDown();
+    try {
+      initialLocksHeld.await();
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      System.out.println(threadName + " was interrupted while waiting for the other thread");
     }
   }
 }

@@ -1,19 +1,19 @@
 package com.test.concurrent;
 
 public class DeadlockTest {
-  final String str1 = "A";
-  final String str2 = "B";
+  final String lockStr1 = "A";
+  final String lockStr2 = "B";
 
   Thread t1 =
       new Thread("My Thread 1") {
         public void run() {
           System.out.println("Start thread: " + this.getName());
           while (true) {
-            synchronized (str1) {
-              System.out.println("Monitor: " + str1);
-              synchronized (str2) {
-                System.out.println("Monitor: " + str2);
-                System.out.println(str1 + str2);
+            synchronized (lockStr1) {
+              System.out.println("Monitor: " + lockStr1);
+              synchronized (lockStr2) {
+                System.out.println("Monitor: " + lockStr2);
+                System.out.println(lockStr1 + lockStr2);
               }
             }
           }
@@ -24,11 +24,11 @@ public class DeadlockTest {
         public void run() {
           System.out.println("Start thread: " + this.getName());
           while (true) {
-            synchronized (str2) {
-              System.out.println("Monitor: " + str2);
-              synchronized (str1) {
-                System.out.println("Monitor: " + str1);
-                System.out.println(str2 + str1);
+            synchronized (lockStr2) {
+              System.out.println("Monitor: " + lockStr2);
+              synchronized (lockStr1) {
+                System.out.println("Monitor: " + lockStr1);
+                System.out.println(lockStr2 + lockStr1);
               }
             }
           }
